@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with Roots and Radiance for all your inquiries, feedback, and customer service needs.">
+  <title>Contact Us | Roots and Radiance</title>
+  <link rel="stylesheet" href="css/contact.css">
+
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Roots & Radiance</div>
+            <ul class="nav-links" id="nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="mobileMenu()">&#9776;</div>
+        </nav>
+    </header>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main>
+    <h1>We're here to help you with any inquiries or support. Reach out to us below.</h1>
+    <section class="contact-form">
+      <h2>Contact Us</h2>
+      <form action="submit_form.php" method="POST" id="contact-form">
+        
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="Enter your email address">
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required placeholder="Write your message here"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <p>&copy; 2025 Roots and Radiance. All rights reserved.</p>
+  </footer>
+
+  <!-- Contact Form Submission Script (Basic JavaScript) -->
+  <script>
+    // You can integrate a backend system for form submission (PHP, Node.js, etc)
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      // Basic form validation (example)
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      if (name && email && message) {
+        alert('Thank you for your message, we will get back to you shortly!');
+        // Optionally, you can send the form data to a server using AJAX here
+      } else {
+        alert('Please fill in all fields.');
+      }
+    });
+  </script>
+  Uncaught ReferenceError: mobileMenu is not defined
+    at HTMLDivElement.onclick (contact.html:25:61)
+</body>
+</html>
+

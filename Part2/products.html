@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Roots & Radiance</title>
+    <link rel="stylesheet" href="css/products.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Roots & Radiance</div>
+            <ul class="nav-links" id="nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="mobileMenu()">&#9776;</div>
+        </nav>
+    </header>
+    <!-- Main Content Section -->
+    <main>
+        <section id="products" class="page-content">
+            <h2>Our Products</h2>
+            
+            <div class="search-section">
+                <div class="search-container">
+                    <!-- Search Input -->
+                    <input 
+                        type="search" 
+                        id="searchInput" 
+                        placeholder="Search products, services, or keywords..."
+                        aria-label="Search products and services">
+                    
+                    <!-- Filter Dropdown -->
+                    <select id="filterSelect" aria-label="Filter by category">
+                        <option value="all">All Categories</option>
+                        <option value="Hair Care">Hair Care</option>
+                        <option value="Scalp Care">Scalp Care</option>
+                        <option value="Headwear">Head Wear</option>
+                        <option value="Brush">Brushes</option>
+                    </select>
+                    
+                    <!-- Sort Dropdown -->
+                    <select id="sortSelect" aria-label="Sort products">
+                        <option value="default">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A-Z</option>
+                    </select>
+                </div>
+                <div class="search-stats" id="searchStats"></div>
+            </div>
+
+            <!-- Product Grid Section -->
+            <div id="productsContainer" class="products-grid">
+                <!-- Product items will be dynamically loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Roots & Radiance | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Function to toggle the navigation menu (for mobile view)
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Sample Product Data
+        const productsData = [
+            {
+                id: 1,
+                name: "Shampoo",
+                category: "Hair Care",
+                price: "R350",
+                description: "Nourishing shampoo designed to cleanse, strengthen, and promote healthy growth.",
+                image: "images/product1.jpg",
+                keywords: ["shampoo", "hair care", "cleanse"],
+            },
+            {
+                id: 2,
+                name: "Conditioner",
+                category: "Hair Care",
+                price: "R450",
+                description: "Revitalizing conditioner for smooth, healthy hair.",
+                image: "images/product2.jpg",
+                keywords: ["conditioner", "hair care", "smooth"],
+            },
+            {
+                id: 3,
+                name: "Hair Growth Mask",
+                category: "Scalp Care",
+                price: "R899",
+                description: "Stimulates scalp and promotes healthier hair growth.",
+                image: "images/product3.webp",
+                keywords: ["scalp care", "hair growth", "mask"],
+            },
+            {
+                id: 4,
+                name: "Durag Black",
+                category: "Headwear",
+                price: "R400",
+                description: "High-quality black durag for defined waves and protection.",
+                image: "images/Product4.webp",
+                keywords: ["durag", "accessories", "wave"],
+            },
+            {
+                id: 5,
+                name: "360 Wave Brush",
+                category: "Brush",
+                price: "R400",
+                description: "360-degree wave brush for sharp, defined waves.",
+                image: "images/Product5.webp",
+                keywords: ["wave brush", "accessories", "waves"],
+            }
+        ];
+
+        // Dynamic Content Loading
+        function renderProducts(products) {
+            const container = document.getElementById('productsContainer');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<p>No products found matching your criteria.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="products-grid">
+                    ${products.map((product, index) => `
+                        <div class="item-card" style="animation-delay: ${index * 0.1}s">
+                            <img src="${product.image}" 
+                                 alt="${product.name} - ${product.description}" 
+                                 loading="lazy">
+                            <div class="product-info">
+                                <span class="category">${product.category}</span>
+                                <h3>${product.name}</h3>
+                                <p>${product.description}</p>
+                                <div class="price">${product.price}</div>
+                                <button class="cta-button">Learn More</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Filter and Sort Functionality
+        function setupSearch() {
+            const searchInput = document.getElementById("searchInput");
+            const filterSelect = document.getElementById("filterSelect");
+            const sortSelect = document.getElementById("sortSelect");
+
+            searchInput.addEventListener("input", filterAndSort);
+            filterSelect.addEventListener("change", filterAndSort);
+            sortSelect.addEventListener("change", filterAndSort);
+        }
+
+        function filterAndSort() {
+            const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+            const category = document.getElementById("filterSelect").value;
+            const sortBy = document.getElementById("sortSelect").value;
+
+            // Filter products
+            let filteredProducts = productsData.filter(product => {
+                const matchesSearch = 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm) ||
+                    product.keywords.some(kw => kw.toLowerCase().includes(searchTerm));
+                const matchesCategory = category === "all" || product.category.toLowerCase() === category.toLowerCase();
+                return matchesSearch && matchesCategory;
+            });
+
+            // Sort products
+            switch (sortBy) {
+                case "price-low":
+                    filteredProducts.sort((a, b) => parseFloat(a.price.replace('R', '')) - parseFloat(b.price.replace('R', '')));
+                    break;
+                case "price-high":
+                    filteredProducts.sort((a, b) => parseFloat(b.price.replace('R', '')) - parseFloat(a.price.replace('R', '')));
+                    break;
+                case "name":
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+
+            renderProducts(filteredProducts);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(productsData);
+            setupSearch();
+        });
+    </script>
+</body>
+</html>
+
+
+

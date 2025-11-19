@@ -1,0 +1,182 @@
+
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #4B6043;
+            padding: 1.5rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e8f5e9;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 3rem 1.5rem;
+            background-color: #fff;
+            position: relative;
+        }
+
+        .page-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .page-content h2 {
+            font-size: 2.5rem;
+            color: #4B6043;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .resource-links, .blog-posts {
+            margin-bottom: 3rem;
+        }
+
+        .resource-links h3, .blog-posts h3 {
+            font-size: 2rem;
+            color: #4B6043;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-links ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 1.1rem;
+        }
+
+        .resource-links li {
+            margin-bottom: 1rem;
+        }
+
+        .resource-links a {
+            color: #4B6043;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .resource-links a:hover {
+            color: #2e4734;
+        }
+
+        .blog-posts article {
+            background-color: #f2f2f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-posts h4 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .blog-posts p {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-posts a {
+            color: #4B6043;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .blog-posts a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #4B6043;
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 1rem;
+            }
+
+            .nav-links.active{
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .resource-links a,
+            .blog-posts a {
+                font-size: 1rem;
+            }
+        }

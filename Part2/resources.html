@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | Roots & Radiance</title>
+    <meta name="description" content="Roots & Radiance offers premium hair care products for all hair types.">
+    <meta name="keywords" content="hair care, natural beauty, hair growth, radiant hair, healthy hair">
+    <meta name="author" content="Roots & Radiance">
+    <meta property="og:title" content="Roots & Radiance - Premium Hair Care">
+    <meta property="og:description" content="Discover natural hair care solutions for healthier, radiant hair.">
+    <meta property="og:image" content="image-url.jpg">
+    <meta property="og:url" content="https://www.rootsandradiance.com">
+    <link rel="stylesheet" href="css/resources.css">
+
+    <script src="js/script.js"></script>
+
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Roots & Radiance</div>
+            <ul class="nav-links" id="nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="mobileMenu()">&#9776;</div>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main>
+        <section class="page-content">
+            <h2>Resources</h2>
+            
+
+            <div class="blog-posts">
+                <h3>Latest Blog Posts:</h3>
+                <article>
+                    <h4>The Benefits of Natural Hair Care</h4>
+                    <p>At its core, natural hair care is all about embracing the beauty and health of your hair without relying on harsh chemicals or synthetic ingredients. By choosing natural alternatives, you’re not only nourishing your hair from the roots up, but also helping to protect the environment and promote overall well-being. Natural hair care products are often packed with vitamins, minerals, and antioxidants that work in harmony with your hair and scalp, leaving them healthier, stronger, and more vibrant. Whether you're aiming to restore damaged hair, enhance your natural texture, or maintain a healthy scalp, the benefits of natural hair care go beyond just aesthetics—they are an investment in your hair's long-term vitality.</p>
+                   <div class="content">
+     <p>This is the brief introduction or excerpt that will be visible initially.</p>
+
+     <!-- Hidden content, will be shown when 'Read More' is clicked -->
+     <div class="more-content">
+         <p>This is the additional content that will be revealed when the user clicks the 'Read More' link. It could be more detailed information about the topic, product, or post.</p>
+     </div>
+
+     <!-- 'Read More' Link -->
+     <a href="javascript:void(0);" class="read-more-link" onclick="toggleContent()">Read More</a>
+</div>
+
+                </article>
+
+                <article>
+                    <h4>How to Create a Skincare Routine</h4>
+                    <p>Title: My Hair Transformation with Roots & Radiance – A Teen’s Honest Review
+
+⭐️⭐️⭐️⭐️⭐️
+Rating: 5 Stars
+
+As a teenager, finding the right products for my hair has always been a struggle. I’ve tried so many different shampoos, conditioners, and hair masks over the years, but nothing seemed to work. My hair was often dry, frizzy, and lacked the healthy shine I had always wanted. That’s when I came across Roots & Radiance – and let me tell you, it completely transformed my hair!
+
+The First Impression: Clean Ingredients & Amazing Scent
+
+From the moment I opened my first Roots & Radiance shampoo bottle, I could tell this brand was different. Unlike other products I’ve tried that were packed with chemicals, Roots & Radiance prides itself on using natural ingredients that nourish your hair without harsh additives. The scent is also incredible – it’s refreshing, not overpowering, and feels like I’m getting a mini spa treatment every time I wash my hair!
+
+Visible Improvements in My Hair
+
+After just a few uses, I noticed a huge difference. My hair started to feel softer, healthier, and more manageable. I was actually able to style my hair without worrying about it looking flat or frizzy. The conditioner really helped with that extra hydration, and my curls were looking bouncier than ever before.
+
+No More Dryness or Breakage
+
+One of my biggest concerns has always been hair breakage, especially as a teen who loves experimenting with different hairstyles. Since I started using Roots & Radiance, my hair feels stronger and has been growing without breaking. I feel so much more confident knowing my hair is healthy and thick again!
+
+Perfect for All Hair Types
+
+What I love about Roots & Radiance is that it works for all hair types. Whether you have curly, straight, wavy, or textured hair, the products cater to your unique needs. My friends with different hair types have also noticed how much softer their hair feels after using the brand. It’s amazing to see how this brand can make such a difference for everyone.
+
+Why I Recommend Roots & Radiance to Other Teens
+
+If you’re a teen who’s struggling with your hair, or even if you just want to give your hair some extra TLC, Roots & Radiance is the way to go. Whether you're dealing with dryness, frizz, or even hair growth issues, this brand has a product for you. It’s not just about making your hair look good – it’s about making it healthy and strong, too.
+
+So, if you’re looking for a hair care routine that works and is actually good for your hair, I highly recommend Roots & Radiance. I can’t believe the difference it’s made for me, and I’m never going back to my old products!</p>
+                    <a href="#">Read More</a>
+                </article>
+            </div>
+            <div class="resource-links">
+                <h3>Useful Links:</h3>
+                <ul>
+                    <li><a href="#">Hair Care Tips</a></li>
+                    <li><a href="#">Skincare Routine</a></li>
+                    <li><a href="#">Natural Beauty Recipes</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Roots & Radiance | All Rights Reserved</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Responsive Navbar toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
